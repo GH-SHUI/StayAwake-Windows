@@ -14,6 +14,9 @@ A tiny open-source Windows utility that keeps the computer awake while still all
 - No administrator privileges required / 不需要管理员权限
 - Does **not** permanently change your Windows power plan / 不永久修改电源计划
 - No network access, telemetry, account login, or API keys / 不联网、不遥测、不需要账号或 API Key
+## Screenshot / 界面截图
+
+![StayAwake Windows](screenshots/stayawake-main.webp)
 
 ## How it works / 工作原理
 
