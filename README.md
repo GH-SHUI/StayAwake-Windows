@@ -2,8 +2,7 @@
 
 A tiny open-source Windows utility that keeps the computer awake while still allowing the display to turn off. It can also lock Windows and then turn the display off while background tasks continue running.
 
-一个轻量的 Windows 开源小工具：**防止电脑因空闲自动睡眠，同时允许屏幕熄灭**。还可以一键**锁屏并熄屏**，让后台任务继续运行。
-
+一个轻量的 Windows 开源小工具：**防止电脑因空闲自动睡眠，同时允许屏幕熄灭**。支持**锁屏后继续运行后台任务、息屏/熄屏运行、夜间长任务运行**，适合下载、数据处理、脚本、AI 任务等需要长时间保持电脑运行的场景。
 ## Features / 功能
 
 - Keep Windows awake while the app is running / 程序运行期间保持 Windows 唤醒
@@ -18,6 +17,27 @@ A tiny open-source Windows utility that keeps the computer awake while still all
 
 ![StayAwake Windows](screenshots/stayawake-main.webp)
 
+## Use cases / 适用场景
+
+StayAwake Windows 适合需要**保持电脑运行，但又希望关闭屏幕或锁屏**的场景，例如：
+
+- 保持电脑运行，防止 Windows 自动睡眠
+- 电脑息屏运行 / 电脑熄屏运行
+- 锁屏后项目、脚本或程序继续运行
+- 夜间运行长时间任务
+- AI 项目夜间运行
+- 下载任务息屏运行
+- 数据处理、批处理任务后台持续运行
+- PowerShell 或其他脚本长时间运行
+- 电脑锁屏后程序继续运行
+- Windows 不休眠但允许关闭屏幕
+- 项目在夜间无人操作时持续运行
+
+如果你正在搜索“**如何让电脑不休眠**”“**如何保持电脑运行**”“**电脑息屏后任务继续运行**”“**锁屏后程序继续运行**”“**项目夜间运行**”之类的问题，这个工具就是为这些场景设计的。
+
+Related keywords / 相关关键词：
+
+`Windows 不休眠` · `保持电脑运行` · `电脑息屏运行` · `电脑熄屏运行` · `锁屏继续运行` · `项目息屏运行` · `夜间运行` · `后台任务运行` · `长任务运行` · `keep awake` · `stay awake` · `screen off` · `sleep prevention`
 ## How it works / 工作原理
 
 The utility uses Windows `SetThreadExecutionState` with:
