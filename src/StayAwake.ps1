@@ -13,8 +13,15 @@ public static class AwakeNative {
     public static extern uint SetThreadExecutionState(uint esFlags);
 
     [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+    public static extern IntPtr SendMessageTimeout(
+        IntPtr hWnd,
+        uint Msg,
+        IntPtr wParam,
+        IntPtr lParam,
+        uint fuFlags,
+        uint uTimeout,
+        out IntPtr lpdwResult
+    );
 
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -25,6 +32,8 @@ public static class AwakeNative {
 
     public const uint WM_SYSCOMMAND = 0x0112;
     public const int SC_MONITORPOWER = 0xF170;
+
+    public const uint SMTO_ABORTIFHUNG = 0x0002;
     public static readonly IntPtr HWND_BROADCAST = new IntPtr(0xffff);
 }
 "@
@@ -45,11 +54,20 @@ try {
     }
 
     function Turn-OffDisplay {
-        [void][AwakeNative]::PostMessage(
+        $result = [IntPtr]::Zero
+
+        # Use a timeout-protected synchronous broadcast instead of PostMessage.
+        # This avoids leaving asynchronous monitor-power messages queued after
+        # StayAwake exits, while SMTO_ABORTIFHUNG prevents a hung window from
+        # blocking the UI indefinitely.
+        [void][AwakeNative]::SendMessageTimeout(
             [AwakeNative]::HWND_BROADCAST,
             [AwakeNative]::WM_SYSCOMMAND,
             [IntPtr][AwakeNative]::SC_MONITORPOWER,
-            [IntPtr]2
+            [IntPtr]2,
+            [AwakeNative]::SMTO_ABORTIFHUNG,
+            250,
+            [ref]$result
         )
     }
 
@@ -117,7 +135,10 @@ try {
     $timer.Start()
 
     $form.Add_FormClosed({
-        $timer.Stop()
+        if ($null -ne $timer) {
+            $timer.Stop()
+            $timer.Dispose()
+        }
         Disable-AwakeMode
     })
 
@@ -125,6 +146,9 @@ try {
         [void]$form.ShowDialog()
     }
     finally {
+        if ($null -ne $timer) {
+            $timer.Stop()
+        }
         Disable-AwakeMode
     }
 }

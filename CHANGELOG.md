@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.1] - 2026-09-18
+
+### Fixed
+- Replaced asynchronous `PostMessage + HWND_BROADCAST` monitor power-off with timeout-protected `SendMessageTimeout`.
+- Reduced the risk of delayed screen-off events appearing after StayAwake exits.
+- Added explicit timer disposal during form close.
+- Kept the existing keep-awake behavior and did not modify Windows power plans.
+
 ## [1.0.0] - 2026-08-28
 
 First public release.
